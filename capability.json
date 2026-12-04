@@ -1,44 +1,63 @@
 {
+  "id": "2c8cafe5-1155-471c-9639-0db48ec249eb",
   "capabilityClass": "DeploymentCapability",
   "name": "Dummy",
   "logo": "mdi-test-tube",
+  "playbookContract": "1.0",
   "type": [
     "SETUP",
     "DEPLOY"
   ],
-  "connection": "tcp",
   "actions": {
-    "DEPLOY": {
-      "capabilityActionClass": "AwxCapabilityAction",
-      "capabilityActionType": "DEPLOY",
-      "awxRepo": "https://github.com/FabOS-AI/fabos-slm-dc-dummy",
-      "awxBranch": "main",
-      "playbook": "deploy.yml",
-      "connectionTypes": ["ssh", "WinSsh", "WinRM"]
+    "INSTALL": {
+      "actionClass": "AnsibleAction",
+      "actionType": "INSTALL",
+      "playbook": "install.yml",
+      "connectionTypes": [
+        "ssh",
+        "WinSsh",
+        "WinRM"
+      ]
     },
     "UNINSTALL": {
-      "capabilityActionClass": "AwxCapabilityAction",
-      "capabilityActionType": "UNINSTALL",
-      "awxRepo": "https://github.com/FabOS-AI/fabos-slm-dc-dummy",
-      "awxBranch": "main",
+      "actionClass": "AnsibleAction",
+      "actionType": "UNINSTALL",
       "playbook": "uninstall.yml",
-      "connectionTypes": ["ssh", "WinSsh", "WinRM"]
+      "connectionTypes": [
+        "ssh",
+        "WinSsh",
+        "WinRM"
+      ]
     },
-    "INSTALL": {
-      "capabilityActionClass": "AwxCapabilityAction",
-      "capabilityActionType": "INSTALL",
-      "awxRepo": "https://github.com/FabOS-AI/fabos-slm-dc-dummy",
-      "awxBranch": "main",
-      "playbook": "install.yml",
-      "connectionTypes": ["ssh", "WinSsh", "WinRM"]
+    "DEPLOY": {
+      "actionClass": "AnsibleAction",
+      "actionType": "DEPLOY",
+      "playbook": "deploy.yml",
+      "connectionTypes": [
+        "ssh",
+        "WinSsh",
+        "WinRM"
+      ]
     },
     "UNDEPLOY": {
-      "capabilityActionClass": "AwxCapabilityAction",
-      "capabilityActionType": "UNDEPLOY",
-      "awxRepo": "https://github.com/FabOS-AI/fabos-slm-dc-dummy",
-      "awxBranch": "main",
+      "actionClass": "AnsibleAction",
+      "actionType": "UNDEPLOY",
       "playbook": "undeploy.yml",
-      "connectionTypes": ["ssh", "WinSsh", "WinRM"]
+      "connectionTypes": [
+        "ssh",
+        "WinSsh",
+        "WinRM"
+      ]
+    },
+    "UPDATE": {
+      "actionClass": "AnsibleAction",
+      "actionType": "UPDATE",
+      "playbook": "deploy.yml",
+      "connectionTypes": [
+        "ssh",
+        "WinSsh",
+        "WinRM"
+      ]
     }
   },
   "supportedDeploymentTypes": [

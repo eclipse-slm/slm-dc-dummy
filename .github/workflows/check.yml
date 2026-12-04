@@ -1,0 +1,40 @@
+# Checks the capability definition and the playbooks of this repository in the default image of the SLM
+# ansible_service, the image the actions of this capability run in (no execution environment of its own, the
+# playbooks only use ansible.builtin).
+name: Check
+
+on:
+  push:
+    branches: [main]
+    tags: ['*.*.*']
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    container: ghcr.io/eclipse-slm/ansible-ee-base:1.0.0
+    steps:
+      - uses: actions/checkout@v6
+      - name: Capability definition is valid JSON with id and playbook contract
+        run: |
+          python3 - <<'PY'
+          import json
+          capability = json.load(open('capability.json'))
+          assert capability['id'], 'id is required'
+          assert capability['playbookContract'], 'playbookContract is required'
+          for name, action in capability['actions'].items():
+              assert action['actionClass'] == 'AnsibleAction', name
+              assert 'repo' not in action and 'ref' not in action, f'{name}: repo/ref are set by the import'
+          PY
+      - name: Every playbook of the capability exists and passes the syntax check
+        run: |
+          python3 - <<'PY' > /tmp/playbooks.txt
+          import json
+          capability = json.load(open('capability.json'))
+          print('\n'.join(sorted({a['playbook'] for a in capability['actions'].values()})))
+          PY
+          while read -r playbook; do
+            echo "== $playbook"
+            ansible-playbook --syntax-check "$playbook"
+          done < /tmp/playbooks.txt

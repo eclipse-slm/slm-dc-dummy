@@ -2,7 +2,8 @@
 - name: "Dummy - undeploy"
   hosts: localhost
   connection: local
-  gather_facts: no
+  gather_facts: false
   tasks:
-    - ansible.builtin.debug:
-        msg: "dummy undeploy.yml"
+    - name: "Dummy undeploy"
+      ansible.builtin.debug:
+        msg: "dummy undeploy.yml (job {{ slm.job_id | default('n/a') }}, resources {{ slm.resource_ids | default([]) }})"
