@@ -2,7 +2,8 @@
 - name: "Dummy - uninstall"
   hosts: localhost
   connection: local
-  gather_facts: no
+  gather_facts: false
   tasks:
-    - ansible.builtin.debug:
-        msg: "dummy uninstall.yml"
+    - name: "Dummy uninstall"
+      ansible.builtin.debug:
+        msg: "dummy uninstall.yml (job {{ slm.job_id | default('n/a') }}, resources {{ slm.resource_ids | default([]) }})"
