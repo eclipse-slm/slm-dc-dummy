@@ -20,7 +20,7 @@ The capability follows the playbook contract `1.0` of the SLM Ansible Service (s
 [playbook author documentation](https://eclipse-slm.github.io/slm/docs/development/playbook-migration/)): it is
 declared in `capability.json`, the playbooks run on the implicit `localhost` of the job and read the extra var `slm`
 only to print it. The playbooks use `ansible.builtin` only, so no execution environment of its own is needed: the
-actions have no `image` and run in the default image of the Ansible Service (`ghcr.io/eclipse-slm/ansible-ee-base`).
+actions have no `image` and run in the default image of the Ansible Service (`ghcr.io/eclipse-slm/slm-ansible-service/ee-base`).
 
 ## Usage with Eclipse SLM
 
@@ -38,4 +38,4 @@ ansible-playbook install.yml
 ## Check
 
 `.github/workflows/check.yml` validates `capability.json` and runs `ansible-playbook --syntax-check` for every
-playbook of the capability in `ghcr.io/eclipse-slm/ansible-ee-base`.
+playbook of the capability in `ghcr.io/eclipse-slm/slm-ansible-service/ee-base:2.22-1` (ansible-core 2.22).

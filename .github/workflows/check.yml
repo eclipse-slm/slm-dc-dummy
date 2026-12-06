@@ -18,7 +18,7 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     container:
-      image: ghcr.io/eclipse-slm/ansible-ee-base:1.0.0
+      image: ghcr.io/eclipse-slm/slm-ansible-service/ee-base:2.22-1
       # the image runs as a non-root user; actions/checkout needs to write the runner's state files
       options: --user root
     steps:
