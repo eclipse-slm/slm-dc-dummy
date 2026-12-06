@@ -22,7 +22,7 @@ jobs:
       # the image runs as a non-root user; actions/checkout needs to write the runner's state files
       options: --user root
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Capability definition is valid JSON with id and playbook contract
         run: |
           python3 - <<'PY'
