@@ -58,6 +58,16 @@
         "WinSsh",
         "WinRM"
       ]
+    },
+    "CHECK": {
+      "actionClass": "AnsibleAction",
+      "actionType": "CHECK",
+      "playbook": "check.yml",
+      "connectionTypes": [
+        "ssh",
+        "WinSsh",
+        "WinRM"
+      ]
     }
   },
   "supportedDeploymentTypes": [
