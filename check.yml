@@ -1,0 +1,14 @@
+---
+# Check action of the dummy capability: succeeds unless the variable check_fail is true, so a post-deployment check can
+# be made to pass or fail through the parameters of the check rule of a service offering version.
+- name: "Dummy - check"
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: "Dummy check"
+      ansible.builtin.assert:
+        that:
+          - not (check_fail | default(false) | bool)
+        fail_msg: "dummy check.yml: check_fail is set (job {{ slm.job_id | default('n/a') }})"
+        success_msg: "dummy check.yml passed (job {{ slm.job_id | default('n/a') }}, service {{ service_id | default('n/a') }})"

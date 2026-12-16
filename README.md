@@ -11,6 +11,7 @@ Service, service deployments) can be exercised without changing a resource.
 | `DEPLOY` | `deploy.yml` | `ssh`, `WinSsh`, `WinRM` |
 | `UPDATE` | `deploy.yml` | `ssh`, `WinSsh`, `WinRM` |
 | `UNDEPLOY` | `undeploy.yml` | `ssh`, `WinSsh`, `WinRM` |
+| `CHECK` | `check.yml` | `ssh`, `WinSsh`, `WinRM` |
 
 Supported deployment types: `DOCKER_CONTAINER`, `DOCKER_COMPOSE`.
 
@@ -39,3 +40,7 @@ ansible-playbook install.yml
 
 `.github/workflows/check.yml` validates `capability.json` and runs `ansible-playbook --syntax-check` for every
 playbook of the capability in `ghcr.io/eclipse-slm/slm-ansible-service/ee-base:2.22-1` (ansible-core 2.22).
+
+The `CHECK` action (used for post-deployment checks of a service offering version) succeeds unless the playbook variable
+`check_fail` is true. Set it through the `parameters` of the check rule of a version, e.g. `{"check_fail": true}`, to
+make the check fail and trigger an automatic rollback.
